@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Señalización</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 280px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 20px;
+            background: white;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            outline: none;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .search-input:focus {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 20px;
+            }
+
+            .product-image-container {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Catálogo de Señalización</h1>
+            <p>Señales de seguridad y orientación</p>
+        </header>
+
+        <div class="search-container">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="searchInput" 
+                placeholder="Buscar señal..."
+            >
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <script>
+        const productos = [
+            { nombre: "Baño", imagen: "Bano.jpg" },
+            { nombre: "Baño Hombres", imagen: "BanoHombres.jpg" },
+            { nombre: "Baño Mixto", imagen: "BanoMixto.jpg" },
+            { nombre: "Baño Mujeres", imagen: "BanoMujeres.jpg" },
+            { nombre: "Bodega", imagen: "Bodega.jpg" },
+            { nombre: "Botiquín", imagen: "Botiquin.jpg" },
+            { nombre: "Caja", imagen: "Caja.jpg" },
+            { nombre: "Camilla de Emergencia", imagen: "CamillaDeEmergencia.jpg" },
+            { nombre: "Carga Larga y Ancha", imagen: "CargaLargaAncha.jpg" },
+            { nombre: "Cocina", imagen: "Cocina.jpg" },
+            { nombre: "Escaleras Bajar", imagen: "EscalerasBajar.jpg" },
+            { nombre: "Escaleras Subir", imagen: "EscalerasSubir.jpg" },
+            { nombre: "Extintor", imagen: "Extintor.jpg" },
+            { nombre: "Extintor Agua Presión", imagen: "ExtintorAguaPresion.jpg" },
+            { nombre: "Extintor Gas Acetato Citrato", imagen: "ExtintorGasAcetatoCitrato.jpg" },
+            { nombre: "Extintor Gas Carbónico", imagen: "ExtintorGasCarbonico.jpg" },
+            { nombre: "Monitoreo", imagen: "Monitoreo.jpg" },
+            { nombre: "Oficina", imagen: "Oficina.jpg" },
+            { nombre: "Pague Aquí", imagen: "PagueAqui.jpg" },
+            { nombre: "Prohibido Consumir Alimentos", imagen: "ProhibidoConsumirAlimentos.jpg" },
+            { nombre: "Prohibido Mascotas", imagen: "ProhibidoMascotas.jpg" },
+            { nombre: "Prohibido Parquear", imagen: "ProhibidoParquear.jpg" },
+            { nombre: "Prohibido Pasar", imagen: "ProhibidoPasar.jpg" },
+            { nombre: "Punto de Encuentro", imagen: "PuntoDeEncuentro.jpg" },
+            { nombre: "Respire con Tranquilidad", imagen: "RespireConTranquilidad.jpg" },
+            { nombre: "Riesgo Eléctrico", imagen: "RiesgoElectrico.jpg" },
+            { nombre: "Ruta de Evacuación Derecha", imagen: "RutaDeEvacuacionDerecha.jpg" },
+            { nombre: "Ruta de Evacuación Izquierda", imagen: "RutaDeEvacuacionIzquierda.jpg" },
+            { nombre: "Salida de Emergencia", imagen: "SalidaDeEmergencia.jpg" },
+            { nombre: "Superficie Caliente", imagen: "SuperficieCaliente.jpg" },
+            { nombre: "Técnica Lavado de Manos", imagen: "TecnicaLavadoDeManos.jpg" },
+            { nombre: "Use Elementos", imagen: "UseElementos.jpg" }
+        ];
+
+        const productsGrid = document.getElementById('productsGrid');
+        const searchInput = document.getElementById('searchInput');
+
+        function renderProductos(productosFiltrados) {
+            productsGrid.innerHTML = '';
+            
+            productosFiltrados.forEach(producto => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <img 
+                            src="assets/img/${producto.imagen}" 
+                            alt="${producto.nombre}"
+                            class="product-image"
+                            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23ddd%22 width=%22200%22 height=%22200%22/%3E%3Ctext fill=%22%23999%22 x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22%3EImagen no disponible%3C/text%3E%3C/svg%3E'"
+                        >
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${producto.nombre}</h3>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const productosFiltrados = productos.filter(producto => 
+                producto.nombre.toLowerCase().includes(searchTerm)
+            );
+            renderProductos(productosFiltrados);
+        });
+
+        renderProductos(productos);
+    </script>
+</body>
+</html>
